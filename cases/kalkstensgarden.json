@@ -1,0 +1,24 @@
+{
+  "title": "Mordet på Kalkstensgården",
+  "summary": "Klassisk pusseldeckare med bevis, strömavbrott och slutgiltig anklagelse.",
+  "phases": [
+    {
+      "title": "Fas 1: Välj första beviset",
+      "text": "Godsägaren hittades död i biblioteket kl. 22:15. Vad vill ni undersöka först?",
+      "options": [
+        { "label": "🔍 Krossat glas", "result": "Det finns spår av sömnmedel i bottensatsen – men bara i gästens glas." },
+        { "label": "📄 Testamentet", "result": "Det ändrades igår. Trädgårdsmästaren skulle inte få en krona." },
+        { "label": "🕰️ Trasig klocka", "result": "Armbandsuret stannade på 22:08, mitt under strömavbrottet." }
+      ]
+    },
+    {
+      "title": "Fas 2: Slutgiltig anklagelse",
+      "text": "Tiden är knapp. Vem i huset är mördaren?",
+      "options": [
+        { "label": "Trädgårdsmästaren", "result": "RÄTT! Han visste var proppskåpet satt och bröt strömmen kl. 22:07." },
+        { "label": "Gästen", "result": "FEL. Gästen blev själv drogad och låg avsvimmad i salongen." },
+        { "label": "Hushållerskan", "result": "FEL. Hon har ett vattentätt alibi från köksbuträdet." }
+      ]
+    }
+  ]
+}
