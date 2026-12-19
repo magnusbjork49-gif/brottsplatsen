@@ -159,6 +159,50 @@ body {
   margin-bottom: 1.5rem;
 }
 
+/* ---------- MEDIA (YouTube / Spotify / Ljud / Bild) ---------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.media-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.media-title {
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.media-card iframe {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+.media-card iframe[src*="youtube-nocookie.com"] {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.media-card audio {
+  width: 100%;
+}
+
+.media-card img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
 .flag-overlay {
   position: fixed;
   bottom: 1.5rem;
