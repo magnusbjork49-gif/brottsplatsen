@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brottsplatsen – TV</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="tv-body">
+  <header class="tv-header">
+    <h1>BROTTSPLATSEN</h1>
+    <div id="room-badge" class="room-badge">Rum: <strong id="room-code">----</strong></div>
+  </header>
+
+  <main id="tv-app" class="tv-main">
+    <!-- Lobby: QR-kod + val av gåta -->
+    <section id="lobby-view" class="lobby-grid">
+      <div class="qr-card">
+        <h2>Skanna för att gå med</h2>
+        <div id="qrcode"></div>
+        <p class="hint">Eller gå till <code>/play.html</code> och ange kod <strong id="room-code-inline">----</strong></p>
+      </div>
+      <div class="case-picker">
+        <h2>Välj mordgåta</h2>
+        <div id="case-list"></div>
+        <button id="start-btn" class="primary-btn" disabled>Starta utredningen</button>
+        <div class="players-bar">Anslutna: <span id="player-list">Väntar på spelare...</span></div>
+      </div>
+    </section>
+
+    <!-- Aktivt spel -->
+    <section id="game-view" class="hidden"></section>
+  </main>
+
+  <div id="flag-overlay" class="flag-overlay"></div>
+
+  <script type="module" src="tv.js"></script>
+</body>
+</html>
