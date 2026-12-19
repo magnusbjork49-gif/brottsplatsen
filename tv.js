@@ -89,6 +89,74 @@ document.getElementById("start-btn").onclick = () => {
   renderPhase(true);
 };
 
+function escapeAttr(val) {
+  return String(val ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+function isSafeUrl(url) {
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function renderMedia(mediaList) {
+  if (!Array.isArray(mediaList) || !mediaList.length) return "";
+
+  const cards = mediaList.map(item => {
+    if (!item || typeof item !== "object") return "";
+    const title = item.title ? `<div class="media-title">${escapeAttr(item.title)}</div>` : "";
+
+    if (item.type === "youtube" && item.videoId) {
+      const id = String(item.videoId).replace(/[^a-zA-Z0-9_-]/g, "");
+      const start = Number.isFinite(Number(item.start)) ? `&start=${Math.max(0, Math.floor(Number(item.start)))}` : "";
+      return `<div class="media-card">
+        ${title}
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${id}?rel=0${start}"
+          title="${escapeAttr(item.title || "YouTube-ledtråd")}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>`;
+    }
+
+    if (item.type === "spotify" && item.trackId) {
+      const id = String(item.trackId).replace(/[^a-zA-Z0-9]/g, "");
+      return `<div class="media-card">
+        ${title}
+        <iframe
+          src="https://open.spotify.com/embed/track/${id}"
+          height="152"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        ></iframe>
+      </div>`;
+    }
+
+    if (item.type === "audio" && item.url && isSafeUrl(item.url)) {
+      return `<div class="media-card">
+        ${title}
+        <audio controls preload="metadata" src="${escapeAttr(item.url)}"></audio>
+      </div>`;
+    }
+
+    if (item.type === "image" && item.url && isSafeUrl(item.url)) {
+      return `<div class="media-card">
+        ${title}
+        <img src="${escapeAttr(item.url)}" alt="${escapeAttr(item.title || "Ledtråd")}" />
+      </div>`;
+    }
+
+    return "";
+  }).filter(Boolean);
+
+  return cards.length ? `<div class="media-grid">${cards.join("")}</div>` : "";
+}
+
 function renderPhase(pushToDb) {
   const phase = selectedCase.phases[currentPhaseIndex];
   const gameView = document.getElementById("game-view");
@@ -105,15 +173,16 @@ function renderPhase(pushToDb) {
   });
 
   let html = `<div class="phase-card">
-    <h2>${phase.title}</h2>
-    <p class="phase-desc">${phase.text}</p>`;
+    <h2>${escapeAttr(phase.title)}</h2>
+    <p class="phase-desc">${escapeAttr(phase.text)}</p>
+    ${renderMedia(phase.media)}`;
 
   if (phase.options && phase.options.length) {
     html += `<div class="options-grid">`;
     phase.options.forEach(opt => {
       const count = voteCounts[opt.label] || 0;
       html += `<div class="tv-option">
-        <strong>${opt.label}</strong>
+        <strong>${escapeAttr(opt.label)}</strong>
         <div class="votes">${count} ${count === 1 ? "röst" : "röster"}</div>
       </div>`;
     });
@@ -140,7 +209,10 @@ function renderPhase(pushToDb) {
     revealBtn.onclick = () => {
       const sorted = [...phase.options].sort((a, b) => (voteCounts[b.label] || 0) - (voteCounts[a.label] || 0));
       const winner = sorted[0];
-      document.getElementById("reveal-area").innerHTML = `<div class="reveal-box"><strong>${winner.label}:</strong><br>${winner.result}</div>`;
+      document.getElementById("reveal-area").innerHTML = `<div class="reveal-box">
+        <strong>${escapeAttr(winner.label)}:</strong><br>${escapeAttr(winner.result)}
+        ${renderMedia(winner.media)}
+      </div>`;
     };
   }
 
