@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brottsplatsen – Mobil</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mobile-body">
+  <main id="mobile-app">
+    <section id="join-view" class="mobile-card">
+      <h1>BROTTSPLATSEN</h1>
+      <input id="input-room" type="text" maxlength="4" placeholder="RUMSKOD (t.ex. AB12)" />
+      <input id="input-name" type="text" maxlength="16" placeholder="Ditt namn" />
+      <button id="join-btn" class="primary-btn">Gå med</button>
+    </section>
+
+    <section id="controller-view" class="hidden">
+      <div class="mobile-status" id="mobile-phase-label">Väntar på TV:n...</div>
+      <div id="mobile-options" class="mobile-options"></div>
+      <div class="flag-bar">
+        <button data-flag="⚠️ Motsägelse!" class="flag-btn warn">⚠️ Motsägelse!</button>
+        <button data-flag="🔍 Intressant!" class="flag-btn info">🔍 Intressant!</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="mobile.js"></script>
+</body>
+</html>
