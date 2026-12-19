@@ -1,0 +1,22 @@
+{
+  "title": "Sista Färjan",
+  "summary": "Snabbt förhörsdrama där lögner i tidslinjen avslöjar gärningsmannen.",
+  "phases": [
+    {
+      "title": "Fas 1: Vem pressar ni i förhör?",
+      "text": "En kurir försvann under den sena överfarten. Vem kallas in först?",
+      "options": [
+        { "label": "🗣️ Kaptenen", "result": "Kaptenen hävdar att bildäck var låst hela resan – men en säkerhetslogg visar att dörren öppnades kl. 23:40." },
+        { "label": "🗣️ Maskinisten", "result": "Maskinisten såg någon i gul regnjacka gå ut på akterdäck strax före midnatt." }
+      ]
+    },
+    {
+      "title": "Fas 2: Peka ut den skyldige",
+      "text": "Vem kastade kurirens väska överbord?",
+      "options": [
+        { "label": "Kaptenen", "result": "RÄTT! Det var bara han som hade nyckel till bildäck under gång." },
+        { "label": "Maskinisten", "result": "FEL. Han var i maskinrummet och loggade varvtal vid 23:40." }
+      ]
+    }
+  ]
+}
